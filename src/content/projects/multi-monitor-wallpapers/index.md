@@ -2,7 +2,7 @@
 title: "Multi-Monitor Wallpapers on Windows"
 description: "A PowerShell script that puts a different wallpaper on each screen, works with any number of monitors and with USB docks, and re-applies the wallpapers when I plug a monitor in."
 date: "Nov 30 2026"
-repoURL: "https://github.com/packetsnifferpro/multi-monitor-wallpapers"
+repoURL: "https://github.com/ahadalami/multi-monitor-wallpapers"
 ---
 
 ## Overview
@@ -11,9 +11,9 @@ I work with my laptop and two monitors, and one day it made me think: why don't 
 
 What I ended up with is a PowerShell script that gives each screen its own wallpaper. It needs no installs and no admin rights, it works with any number of screens, and it works with my monitors on a USB-C DisplayLink dock. Getting there took several rounds of testing on my work laptop, and I've written up everything that went wrong further down.
 
-The code is public on GitHub: [github.com/packetsnifferpro/multi-monitor-wallpapers](https://github.com/packetsnifferpro/multi-monitor-wallpapers)
+The code is public on GitHub: [github.com/ahadalami/multi-monitor-wallpapers](https://github.com/ahadalami/multi-monitor-wallpapers)
 
-<a href="https://github.com/packetsnifferpro/multi-monitor-wallpapers/archive/refs/heads/main.zip" class="not-prose inline-flex items-center gap-2 rounded-md border border-black/15 dark:border-white/20 px-4 py-2 font-sans text-sm font-semibold text-black dark:text-white no-underline hover:bg-black/5 dark:hover:bg-white/10">
+<a href="https://github.com/ahadalami/multi-monitor-wallpapers/archive/refs/heads/main.zip" class="not-prose inline-flex items-center gap-2 rounded-md border border-black/15 dark:border-white/20 px-4 py-2 font-sans text-sm font-semibold text-black dark:text-white no-underline hover:bg-black/5 dark:hover:bg-white/10">
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 Download all as ZIP
 </a>
