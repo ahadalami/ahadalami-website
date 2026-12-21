@@ -2,6 +2,7 @@
 title: "My UniFi Home Network"
 description: "How I split my home network into seven VLANs, set up one-way firewall rules and scheduled access, and fixed what broke along the way."
 date: "Nov 27 2026"
+order: 1
 ---
 
 ## Overview

@@ -3,6 +3,7 @@ title: "Multi-Monitor Wallpapers on Windows"
 description: "A PowerShell script that puts a different wallpaper on each screen, works with any number of monitors and with USB docks, and re-applies the wallpapers when I plug a monitor in."
 date: "Nov 30 2026"
 repoURL: "https://github.com/ahadalami/multi-monitor-wallpapers"
+order: 2
 ---
 
 ## Overview
