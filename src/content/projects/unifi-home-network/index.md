@@ -4,6 +4,9 @@ description: "How I split my home network into seven VLANs, set up one-way firew
 date: "Nov 27 2026"
 order: 1
 tags: ["UniFi", "VLANs", "Firewall rules"]
+topImage:
+  src: "/projects/unifi-home-network/unifi-topology-map.webp"
+  alt: "UniFi topology map showing the internet connection, the Alami Home gateway, the U6 Pro access point and the wireless devices under it, with device names blurred"
 ---
 
 ## Overview
@@ -11,8 +14,6 @@ tags: ["UniFi", "VLANs", "Firewall rules"]
 I run a UniFi Cloud Gateway Max with one U6 Pro access point. I split the network into seven separate networks so that guests, smart devices, game consoles, the printer and the camera can't wander over to my main devices.
 
 ## Network layout
-
-![UniFi topology map showing the internet connection, the Alami Home gateway, the U6 Pro access point and the wireless devices under it, with device names blurred](/projects/unifi-home-network/unifi-topology-map.webp)
 
 - **Default:** the built-in network UniFi creates out of the box
 - **Main:** my laptop and phones

@@ -31,7 +31,8 @@ const projects = defineCollection({
     repoURL: z.string().optional(),
     order: z.number().optional(),
     cover: z.string().optional(),
-    tags: z.array(z.string()).optional()
+    tags: z.array(z.string()).optional(),
+    topImage: z.object({ src: z.string(), alt: z.string() }).optional()
   }),
 });
 
