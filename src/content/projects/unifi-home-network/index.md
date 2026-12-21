@@ -38,7 +38,7 @@ I also set up schedule-based firewall policies for the household devices. Each d
 
 ## Region blocking
 
-I also set up region blocking in UniFi. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
+I turned on region blocking in UniFi too. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
 
 ## What broke and how I fixed it
 
