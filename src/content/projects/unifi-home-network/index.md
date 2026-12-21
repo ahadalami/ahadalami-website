@@ -81,3 +81,7 @@ I set up two VPN servers in UniFi, WireGuard and Teleport. All our family device
 ## What I learned
 
 Building this network taught me that setting things up is the easy part, and making them work the way I expect takes patience. Seven VLANs, firewall rules, schedules for the kids and region blocking all looked simple on screen, but some of them broke things I didn't see coming. When I swapped the downtime times, the schedule ran at the wrong hours. When the TV was wired and on Wi-Fi at the same time, UniFi saw two devices and my rule only caught one. Each time I had to slow down, look at what UniFi was really showing me, and test until it worked. Security isn't one setting. It's layers: VLANs, firewall rules, intrusion prevention, region blocking and a VPN, each covering what the others miss. Now I double-check every rule from both sides, and I make sure a rule covers every connection a device has, wired and Wi-Fi, since each one shows up as its own device.
+
+## Conclusion: what I like about UniFi
+
+What I like most about UniFi is that everything is in one place. From one app I can build my VLANs, write firewall rules, set game schedules for the kids, block regions, turn on intrusion prevention, set speed limits and run a VPN for my whole family. The topology map shows me every device and how it connects, which helped a lot when I was troubleshooting. It's powerful enough to learn real networking on, but simple enough to manage at home. It made my home network feel like a small business network, and it's been the best hands-on way for me to learn.
