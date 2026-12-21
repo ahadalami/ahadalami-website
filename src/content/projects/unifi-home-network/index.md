@@ -68,7 +68,7 @@ In UniFi's Threat Management settings, I turned on Intrusion Prevention and appl
 
 ## VPN
 
-I set up two VPN servers in UniFi, WireGuard and Teleport, and connected my laptop to them. When I'm on public Wi-Fi or away from home, I can connect back to my home network through the VPN.
+I set up two VPN servers in UniFi, WireGuard and Teleport. All our family devices connect back home through the VPN on public Wi-Fi or away from home: my laptop and phone, my wife's phone, and the kids' laptops.
 
 ![UniFi VPN Server list showing a WireGuard server and a Teleport server, with the IPv6 subnet blurred](/projects/unifi-home-network/unifi-vpn-server.webp)
 
