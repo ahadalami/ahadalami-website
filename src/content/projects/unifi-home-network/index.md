@@ -44,6 +44,8 @@ My Main network can reach into the IoT, Game, Printers and Security networks, bu
 
 I also set up schedule-based firewall policies for the household devices. Each device has its own time window for sites like YouTube, Netflix and payment websites, and downtime is enforced by the firewall. I added a separate allow rule for weekends. My own laptop doesn't have a schedule.
 
+On weekends, the kids are allowed two hours of games, from 10 AM to noon. The rest of Saturday and Sunday, my Games Blocked Weekend rule blocks online games.
+
 ![UniFi firewall rule named Games Blocked Weekend, blocking the Online Games category on a weekly Saturday and Sunday schedule](/projects/unifi-home-network/unifi-weekend-schedule.webp)
 
 ## Region blocking
