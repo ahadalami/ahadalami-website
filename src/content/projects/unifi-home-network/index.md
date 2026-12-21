@@ -32,7 +32,7 @@ Each VLAN got its own IP range when I created it. That keeps things tidy and mak
 
 ## Bandwidth limits
 
-I created bandwidth profiles for the Guest and IoT networks. Guest is capped at 100 Mbps download and 50 Mbps upload, and IoT is capped at 100 Mbps download.
+I created bandwidth profiles for the Guest and IoT networks. Guest is capped at 100 Mbps download and 50 Mbps upload, and IoT is capped at 100 Mbps both ways. The Default profile has no limit.
 
 My guest WiFi also has a speed limit that uses a Guest profile, so visitors can't use up the home connection.
 
