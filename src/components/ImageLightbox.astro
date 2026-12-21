@@ -4,7 +4,7 @@
 ---
 
 <style is:global>
-  article img, [data-zoom] img {
+  article img {
     cursor: zoom-in;
   }
   .lightbox {
@@ -85,7 +85,7 @@
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
       if (!(target instanceof HTMLImageElement)) return;
-      if (!target.closest("article, [data-zoom]") || target.closest("a")) return;
+      if (!target.closest("article") || target.closest("a")) return;
       e.preventDefault();
       open(target);
     });
