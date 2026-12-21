@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
+import PageHero from "@components/PageHero.astro";
 import { dateRange } from "@lib/utils";
 import { WORK } from "@consts";
 
@@ -17,36 +18,24 @@ const work = await Promise.all(
 ---
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
-  <Container>
-    <div class="space-y-10">
-      <div class="animate">
-        <h1 class="page-title">Work</h1>
-        <p class="page-lead">{WORK.DESCRIPTION}</p>
-      </div>
-      <ul class="flex flex-col border-t border-black/10 dark:border-white/15">
-        { 
-          work.map(entry => (
-            <li class="animate py-8 border-b border-black/10 dark:border-white/15">
-              <div class="label mb-1">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
+  <PageHero label="Experience" title="Work" lead={WORK.DESCRIPTION} />
+  <Container wide>
+    <ol class="pt-14 relative border-l border-black/10 dark:border-white/15 ml-2 space-y-8">
+      {work.map((entry, i) => (
+        <li class="animate relative pl-8">
+          <span class:list={["absolute -left-[7px] top-6 size-3.5 rounded-full border-2 border-white dark:border-black", i === 0 ? "bg-blue-500 shadow-[0_0_0_4px_rgb(59_130_246/0.2)]" : "bg-neutral-300 dark:bg-neutral-700"]}></span>
+          <div class="rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-black p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div class="text-xl font-semibold tracking-tight text-black dark:text-white">{entry.data.company}</div>
+                <div class="text-sm text-blue-600 dark:text-blue-400">{entry.data.role}</div>
               </div>
-              <div class="text-lg font-semibold tracking-tight text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm mb-3">
-                {entry.data.role}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))
-        }
-      </ul>
-<!-- 
-      <ul class="animate flex flex-col gap-4">
-
-      </ul> -->
-    </div>
+              <div class="label">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>
+            </div>
+            <article class="mt-4"><entry.Content /></article>
+          </div>
+        </li>
+      ))}
+    </ol>
   </Container>
 </PageLayout>

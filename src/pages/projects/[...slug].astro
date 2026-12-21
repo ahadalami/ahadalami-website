@@ -2,10 +2,11 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
+import PageHero from "@components/PageHero.astro";
+import ProjectCover from "@components/ProjectCover.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
-import Link from "@components/Link.astro";
 import ImageLightbox from "@components/ImageLightbox.astro";
 
 export async function getStaticPaths() {
@@ -24,44 +25,30 @@ const { Content } = await project.render();
 ---
 
 <PageLayout title={project.data.title} description={project.data.description}>
-  <Container>
-    <div class="animate">
-      <BackToPrev href="/projects">
-        Back to projects
-      </BackToPrev>
+  <PageHero label="Home lab project" title={project.data.title} lead={project.data.description}>
+    <div class="animate mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <span class="label"><FormattedDate date={project.data.date} /> · {readingTime(project.body)}</span>
+      {project.data.tags && project.data.tags.map((t) => (
+        <span class="rounded-full border border-black/10 dark:border-white/15 bg-white/60 dark:bg-black/40 px-2.5 py-0.5 text-xs">{t}</span>
+      ))}
     </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="label">
-          <FormattedDate date={project.data.date} />
-        </div>
-        &bull;
-        <div class="label">
-          {readingTime(project.body)}
-        </div>
+    {(project.data.demoURL || project.data.repoURL) && (
+      <div class="animate mt-6 flex flex-wrap gap-3">
+        {project.data.repoURL && <a href={project.data.repoURL} target="_blank" rel="noopener noreferrer" class="btn-primary">View the code</a>}
+        {project.data.demoURL && <a href={project.data.demoURL} target="_blank" rel="noopener noreferrer" class="btn-secondary">Live demo</a>}
       </div>
-      <h1 class="animate page-title text-3xl sm:text-4xl">
-        {project.data.title}
-      </h1>
-      {(project.data.demoURL || project.data.repoURL) && (
-        <nav class="animate flex gap-1">
-          {project.data.demoURL && (
-            <Link href={project.data.demoURL} external>
-              demo
-            </Link>
-          )}
-          {project.data.demoURL && project.data.repoURL && (
-            <span>/</span>
-          )}
-          {project.data.repoURL && (
-            <Link href={project.data.repoURL} external>
-              repo
-            </Link>
-          )}
-        </nav>
-      )}
+    )}
+  </PageHero>
+  <Container>
+    <div class="animate pt-10">
+      <BackToPrev href="/projects">Back to projects</BackToPrev>
     </div>
-    <article class="animate">
+    {!project.data.cover && (
+      <div class="animate mt-8 rounded-xl border border-black/10 dark:border-white/15 overflow-hidden">
+        <ProjectCover slug={project.slug} title={project.data.title} />
+      </div>
+    )}
+    <article class="animate mt-10 project-article">
       <Content />
     </article>
     <ImageLightbox />

@@ -1,0 +1,33 @@
+---
+type Props = { label?: string; title: string; lead?: string };
+const { label, title, lead } = Astro.props;
+---
+
+<section class="relative -mt-32 pt-40 pb-14 sm:pt-44 sm:pb-16 border-b border-black/10 dark:border-white/10 overflow-hidden">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="page-glow"></div>
+    <div class="absolute inset-0 grid-bg"></div>
+  </div>
+  <div class="relative mx-auto max-w-5xl px-5">
+    {label && <div class="animate label text-blue-600 dark:text-blue-400">{label}</div>}
+    <h1 class="animate mt-3 max-w-3xl text-4xl sm:text-6xl font-semibold tracking-tighter leading-[1.04] text-black dark:text-white">{title}</h1>
+    {lead && <p class="animate mt-5 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-glow {
+    position: absolute;
+    right: -10%;
+    top: -30%;
+    width: min(720px, 120vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(59 130 246 / 0.35), rgb(34 211 238 / 0.15) 45%, transparent 70%);
+    filter: blur(40px);
+  }
+  :global(html.dark) .page-glow {
+    background: radial-gradient(circle, rgb(59 130 246 / 0.45), rgb(34 211 238 / 0.18) 45%, transparent 70%);
+  }
+</style>

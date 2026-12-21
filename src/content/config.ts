@@ -29,7 +29,9 @@ const projects = defineCollection({
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
     repoURL: z.string().optional(),
-    order: z.number().optional()
+    order: z.number().optional(),
+    cover: z.string().optional(),
+    tags: z.array(z.string()).optional()
   }),
 });
 

@@ -2,30 +2,39 @@
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
+import PageHero from "@components/PageHero.astro";
+import ProjectCover from "@components/ProjectCover.astro";
 import { PROJECTS } from "@consts";
 
 const projects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
 ---
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
-  <Container>
-    <div class="space-y-10">
-      <div class="animate">
-        <h1 class="page-title">Projects</h1>
-        <p class="page-lead">{PROJECTS.DESCRIPTION}</p>
-      </div>
-      <ul class="animate flex flex-col gap-4">
-        {
-          projects.map((project) => (
-            <li>
-              <ArrowCard entry={project}/>
-            </li>
-          ))
-        }
-      </ul>
+  <PageHero label="Home lab" title="Projects" lead={PROJECTS.DESCRIPTION} />
+  <Container wide>
+    <div class="pt-14 grid gap-6 sm:grid-cols-2">
+      {projects.map((project, i) => (
+        <a href={`/projects/${project.slug}`} class="animate group rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-black overflow-hidden flex flex-col hover:border-blue-500/60 hover:shadow-[0_0_0_4px_rgb(59_130_246/0.12)] transition">
+          <ProjectCover slug={project.slug} cover={project.data.cover} title={project.data.title} />
+          <div class="p-6 flex flex-col gap-3 flex-1">
+            <div class="label">{String(i + 1).padStart(2, "0")} · {fmt(project.data.date)}</div>
+            <div class="text-xl font-semibold tracking-tight text-black dark:text-white">{project.data.title}</div>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400">{project.data.description}</p>
+            {project.data.tags && (
+              <div class="flex flex-wrap gap-1.5">
+                {project.data.tags.map((t) => (
+                  <span class="rounded-full border border-black/10 dark:border-white/15 px-2.5 py-0.5 text-xs">{t}</span>
+                ))}
+              </div>
+            )}
+            <span class="mt-auto pt-2 text-sm font-medium text-blue-600 dark:text-blue-400">Read the write-up <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+          </div>
+        </a>
+      ))}
     </div>
   </Container>
 </PageLayout>

@@ -111,3 +111,18 @@ html.dark .grid-bg {
 .label {
   @apply font-mono text-xs text-neutral-500 dark:text-neutral-500;
 }
+
+/* Richer article pages */
+.project-article h2 {
+  @apply mt-12 pt-6 border-t border-black/10 dark:border-white/15;
+}
+.project-article h2::before {
+  content: "";
+  @apply inline-block size-2 rounded-full bg-blue-500 mr-3 align-middle -translate-y-0.5;
+}
+.project-article a {
+  @apply text-blue-600 dark:text-blue-400 decoration-blue-500/40;
+}
+.project-article blockquote {
+  @apply border-l-blue-500 not-italic;
+}

@@ -4,6 +4,8 @@ description: "A PowerShell script that puts a different wallpaper on each screen
 date: "Nov 30 2026"
 repoURL: "https://github.com/ahadalami/multi-monitor-wallpapers"
 order: 2
+cover: "/projects/multi-monitor-wallpapers/repo-files.webp"
+tags: ["PowerShell", "Windows", "Automation"]
 ---
 
 ## Overview
