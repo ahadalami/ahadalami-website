@@ -87,27 +87,20 @@ const { title, description, image = "/nano.png" } = Astro.props;
     const backToPrev = document.getElementById("back-to-prev");
     backToPrev?.addEventListener("click", () => window.history.back());
 
-    const lightThemeButton = document.getElementById("light-theme-button");
-    lightThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "light");
-      toggleTheme(false);
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const choice = btn.getAttribute("data-theme-choice");
+        setStored(choice);
+        toggleTheme(choice === "dark" || (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+        markChoice();
+      });
     });
-
-    const darkThemeButton = document.getElementById("dark-theme-button");
-    darkThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "dark");
-      toggleTheme(true);
-    });
-
-    const systemThemeButton = document.getElementById("system-theme-button");
-    systemThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "system");
-      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
-    });
+    markChoice();
 
     window.matchMedia("(prefers-color-scheme: dark)")
       .addEventListener("change", event => {
-        if (localStorage.theme === "system" || !localStorage.theme) {
+        const stored = getStored();
+        if (stored === "system" || !stored) {
           toggleTheme(event.matches);
         }
       }
@@ -170,8 +163,24 @@ function toggleTheme(dark) {
     document.head.removeChild(css);
   }
 
+  function getStored() {
+    try { return localStorage.getItem("theme"); } catch (e) { return window.__theme || null; }
+  }
+
+  function setStored(value) {
+    window.__theme = value;
+    try { localStorage.setItem("theme", value); } catch (e) {}
+  }
+
+  function markChoice() {
+    const current = getStored() === "light" || getStored() === "dark" ? getStored() : "system";
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-choice") === current));
+    });
+  }
+
   function preloadTheme() {
-    const userTheme = localStorage.theme;
+    const userTheme = getStored();
 
     if (userTheme === "light" || userTheme === "dark") {
       toggleTheme(userTheme === "dark");

@@ -1,0 +1,25 @@
+---
+type Props = { compact?: boolean };
+const { compact = false } = Astro.props;
+const options = [
+  { value: "light", label: "Light", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+  { value: "system", label: "System", icon: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+  { value: "dark", label: "Dark", icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>' },
+];
+---
+
+<div role="group" aria-label="Color theme" class="inline-flex items-center rounded-full border border-black/10 dark:border-white/15 p-0.5 bg-white dark:bg-black">
+  {options.map((o) => (
+    <button
+      type="button"
+      data-theme-choice={o.value}
+      aria-pressed="false"
+      aria-label={`${o.label} theme`}
+      title={`${o.label} theme`}
+      class="theme-choice inline-flex items-center gap-1.5 rounded-full h-8 px-2.5 text-xs text-neutral-500 hover:text-black dark:hover:text-white transition-colors aria-pressed:bg-neutral-100 aria-pressed:text-black dark:aria-pressed:bg-neutral-800 dark:aria-pressed:text-white"
+    >
+      <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-[1.75]" aria-hidden="true" set:html={o.icon} />
+      {!compact && <span>{o.label}</span>}
+    </button>
+  ))}
+</div>

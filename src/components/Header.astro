@@ -1,6 +1,7 @@
 ---
 import Container from "@components/Container.astro";
 import { SITE } from "@consts";
+import ThemeSwitch from "@components/ThemeSwitch.astro";
 
 const path = Astro.url.pathname;
 const links = [
@@ -29,6 +30,7 @@ const links = [
             {l.label}
           </a>
         ))}
+        <span class="ml-1"><ThemeSwitch compact /></span>
         <a href={`mailto:${SITE.EMAIL}`} class="ml-1 hidden sm:inline-flex items-center h-9 px-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors">
           Contact
         </a>

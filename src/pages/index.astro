@@ -101,7 +101,7 @@ const certs = [
           </div>
           <Link href="/projects">See all projects</Link>
         </div>
-        <div class="grid gap-4">
+        <div class="grid gap-5 sm:grid-cols-2">
           {projects.map((project, i) => (
             <UnwrapCard entry={project} index={i} />
           ))}

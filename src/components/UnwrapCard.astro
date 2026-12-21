@@ -3,92 +3,155 @@ import type { CollectionEntry } from "astro:content";
 
 type Props = { entry: CollectionEntry<"projects">; index: number };
 const { entry, index } = Astro.props;
-const id = `unwrap-${entry.slug}`;
 const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
 ---
 
-<div class="unwrap group/card rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-black hover:border-black/30 dark:hover:border-white/40 transition-colors" data-unwrap>
-  <button
-    type="button"
-    class="unwrap-head w-full text-left p-5 flex items-start gap-4 cursor-grab active:cursor-grabbing select-none touch-pan-x"
-    aria-expanded="false"
-    aria-controls={id}
-  >
-    <span class="label pt-1">{String(index + 1).padStart(2, "0")}</span>
-    <span class="flex-1 min-w-0">
-      <span class="block font-semibold tracking-tight text-black dark:text-white text-lg">{entry.data.title}</span>
-      <span class="block label mt-1">{date} · tap or pull down to open</span>
-    </span>
-    <span aria-hidden="true" class="unwrap-icon mt-1 size-6 shrink-0 rounded-full border border-black/15 dark:border-white/20 grid place-items-center text-black dark:text-white">
-      <svg viewBox="0 0 24 24" class="size-3.5 stroke-2 fill-none stroke-current"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-    </span>
-  </button>
-  <div class="unwrap-body" id={id}>
-    <div class="overflow-hidden">
-      <div class="px-5 pb-5 pt-1 border-t border-dashed border-black/10 dark:border-white/15 mx-5 px-0">
-        <p class="pt-4 text-neutral-600 dark:text-neutral-400">{entry.data.description}</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <a href={`/projects/${entry.slug}`} class="btn-primary h-9 px-4">Read the write-up</a>
-          {entry.data.repoURL && (
-            <a href={entry.data.repoURL} target="_blank" rel="noopener noreferrer" class="btn-secondary h-9 px-4">Code on GitHub</a>
-          )}
-        </div>
-      </div>
+<div class="peel relative min-h-[280px] rounded-xl" data-peel>
+  <!-- What's inside: the project -->
+  <div class="peel-inside absolute inset-0 rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-black p-6 flex flex-col">
+    <div class="flex items-start justify-between gap-4">
+      <div class="label">{date}</div>
+      <button type="button" class="peel-rewrap label hover:text-black dark:hover:text-white px-2 py-1 -m-1 rounded" hidden>Wrap it back</button>
+    </div>
+    <div class="mt-3 text-xl font-semibold tracking-tight text-black dark:text-white">{entry.data.title}</div>
+    <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{entry.data.description}</p>
+    <div class="mt-auto pt-5 flex flex-wrap justify-end gap-2">
+      {entry.data.repoURL && (
+        <a href={entry.data.repoURL} target="_blank" rel="noopener noreferrer" class="btn-secondary h-9 px-4">Code</a>
+      )}
+      <a href={`/projects/${entry.slug}`} class="peel-main btn-primary h-9 px-4">Read the write-up →</a>
     </div>
   </div>
+
+  <!-- The wrapper sheet, half peeled from the bottom-right corner -->
+  <button type="button" class="peel-cover absolute inset-0 rounded-xl text-left p-6 flex flex-col bg-black text-white dark:bg-white dark:text-black cursor-grab active:cursor-grabbing select-none" aria-label={`Unwrap ${entry.data.title}`}>
+    <span class="peel-grid absolute inset-0 rounded-xl" aria-hidden="true"></span>
+    <span class="relative font-mono text-xs opacity-60">{String(index + 1).padStart(2, "0")} · home lab</span>
+    <span class="relative mt-3 text-2xl sm:text-3xl font-semibold tracking-tighter leading-tight max-w-[85%]">{entry.data.title}</span>
+    <span class="relative mt-auto text-sm opacity-70 max-w-[55%]">Grab the corner and pull to unwrap</span>
+  </button>
+  <div class="peel-flap-wrap absolute inset-0 pointer-events-none" aria-hidden="true"><div class="peel-flap absolute inset-0"></div></div>
+  <div class="peel-handle absolute right-0 bottom-0 w-[50%] h-[55%] touch-none cursor-grab active:cursor-grabbing rounded-br-xl" aria-hidden="true"></div>
 </div>
 
 <style>
-  .unwrap-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  .peel-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
-  .unwrap-body > div { min-height: 0; }
-  .unwrap.open .unwrap-body { grid-template-rows: 1fr; }
-  .unwrap-body > div > div {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-    transform-origin: top;
-    transition: opacity 300ms ease, transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  :global(html.dark) .peel-grid {
+    background-image:
+      linear-gradient(to right, rgb(0 0 0 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.07) 1px, transparent 1px);
   }
-  .unwrap.open .unwrap-body > div > div { opacity: 1; transform: none; }
-  .unwrap-icon { transition: transform 300ms ease; }
-  .unwrap.open .unwrap-icon { transform: rotate(45deg); }
-  .unwrap-head:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 12px; }
-  @media (prefers-reduced-motion: reduce) {
-    .unwrap-body, .unwrap-body > div > div, .unwrap-icon { transition: none; }
-  }
+  .peel-flap { background: linear-gradient(135deg, #fafafa 0%, #d4d4d4 55%, #a3a3a3 100%); }
+  .peel-flap-wrap { filter: drop-shadow(-6px -6px 10px rgb(0 0 0 / 0.25)); }
+  :global(html.dark) .peel-flap { background: linear-gradient(135deg, #52525b 0%, #3f3f46 55%, #27272a 100%); }
+  :global(html.dark) .peel-flap-wrap { filter: drop-shadow(-6px -6px 14px rgb(0 0 0 / 0.7)); }
+  .peel-cover:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
+  .peel.open .peel-cover, .peel.open .peel-flap-wrap, .peel.open .peel-handle { display: none; }
 </style>
 
 <script>
-  function setupUnwrap() {
-    document.querySelectorAll<HTMLElement>("[data-unwrap]").forEach((card) => {
+  function setupPeel() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll<HTMLElement>("[data-peel]").forEach((card) => {
       if (card.dataset.ready) return;
       card.dataset.ready = "1";
-      const head = card.querySelector<HTMLButtonElement>(".unwrap-head");
-      if (!head) return;
-      const set = (open: boolean) => {
-        card.classList.toggle("open", open);
-        head.setAttribute("aria-expanded", String(open));
+      const cover = card.querySelector<HTMLButtonElement>(".peel-cover")!;
+      const flap = card.querySelector<HTMLElement>(".peel-flap")!;
+      const rewrap = card.querySelector<HTMLButtonElement>(".peel-rewrap")!;
+      const main = card.querySelector<HTMLAnchorElement>(".peel-main");
+      const handle = card.querySelector<HTMLElement>(".peel-handle")!;
+      let W = 0, H = 0, d = 0, rest = 0, raf = 0;
+
+      // Fold line: x + y = W + H - d. The sheet keeps x + y <= c; the folded part
+      // is the cut-off corner mirrored over the line.
+      const draw = () => {
+        const c = W + H - d;
+        const rect = [[0, 0], [W, 0], [W, H], [0, H]];
+        const keep: number[][] = [], cut: number[][] = [];
+        for (let i = 0; i < 4; i++) {
+          const a = rect[i], b = rect[(i + 1) % 4];
+          const ia = a[0] + a[1] <= c, ib = b[0] + b[1] <= c;
+          (ia ? keep : cut).push(a);
+          if (ia !== ib) {
+            const t = (c - a[0] - a[1]) / (b[0] + b[1] - a[0] - a[1]);
+            const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+            keep.push(p); cut.push(p);
+          }
+        }
+        const poly = (pts: number[][]) => pts.length ? `polygon(${pts.map(([x, y]) => `${x}px ${y}px`).join(",")})` : "polygon(0 0)";
+        cover.style.clipPath = poly(keep);
+        flap.style.clipPath = poly(cut.map(([x, y]) => [c - y, c - x]));
+        flap.style.opacity = String(Math.max(0, Math.min(1, 1.6 - d / (W + H) * 1.6)));
       };
-      let startY: number | null = null;
-      let dragged = false;
-      head.addEventListener("pointerdown", (e) => { startY = e.clientY; dragged = false; });
-      head.addEventListener("pointermove", (e) => {
-        if (startY === null) return;
-        const dy = e.clientY - startY;
-        if (dy > 24 && !card.classList.contains("open")) { set(true); dragged = true; startY = null; }
-        else if (dy < -24 && card.classList.contains("open")) { set(false); dragged = true; startY = null; }
+
+      const measure = () => {
+        W = card.clientWidth; H = card.clientHeight;
+        rest = Math.min(W, H) * 0.5;
+        if (!card.classList.contains("open") && !raf) { d = rest; draw(); }
+      };
+
+      const animateTo = (target: number, done?: () => void) => {
+        cancelAnimationFrame(raf);
+        if (reduce.matches) { d = target; draw(); raf = 0; done?.(); return; }
+        const from = d, start = performance.now(), dur = 520;
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / dur);
+          const e = 1 - Math.pow(1 - t, 3);
+          d = from + (target - from) * e; draw();
+          if (t < 1) raf = requestAnimationFrame(step); else { raf = 0; done?.(); }
+        };
+        raf = requestAnimationFrame(step);
+      };
+
+      const open = () => animateTo(W + H + 40, () => {
+        card.classList.add("open");
+        rewrap.hidden = false;
+        main?.focus({ preventScroll: true });
       });
-      const end = () => { startY = null; };
-      head.addEventListener("pointerup", end);
-      head.addEventListener("pointercancel", end);
-      head.addEventListener("click", () => {
-        if (dragged) { dragged = false; return; }
-        set(!card.classList.contains("open"));
-      });
+      const close = () => {
+        card.classList.remove("open");
+        rewrap.hidden = true;
+        d = W + H; draw();
+        animateTo(rest);
+        cover.focus({ preventScroll: true });
+      };
+
+      let sx = 0, sy = 0, d0 = 0, moved = false, down = false;
+      const start = (e: PointerEvent, el: HTMLElement) => {
+        down = true; moved = false; sx = e.clientX; sy = e.clientY; d0 = d;
+        cancelAnimationFrame(raf); raf = 0;
+        el.setPointerCapture(e.pointerId);
+      };
+      const move = (e: PointerEvent) => {
+        if (!down) return;
+        const pull = ((sx - e.clientX) + (sy - e.clientY)) * 0.9;
+        if (Math.abs(pull) > 6) moved = true;
+        d = Math.max(rest * 0.6, d0 + pull); draw();
+      };
+      const release = () => {
+        if (!down) return;
+        down = false;
+        if (!moved) return; // a plain tap is handled by click
+        if (d > (W + H) * 0.45) open(); else animateTo(rest);
+      };
+      handle.addEventListener("pointerdown", (e) => start(e, handle));
+      cover.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") start(e, cover); });
+      for (const el of [handle, cover]) {
+        el.addEventListener("pointermove", move);
+        el.addEventListener("pointerup", release);
+        el.addEventListener("pointercancel", release);
+        el.addEventListener("click", () => { if (moved) { moved = false; return; } open(); });
+      }
+      rewrap.addEventListener("click", close);
+
+      new ResizeObserver(measure).observe(card);
+      measure();
     });
   }
-  document.addEventListener("astro:page-load", setupUnwrap);
+  document.addEventListener("astro:page-load", setupPeel);
 </script>
