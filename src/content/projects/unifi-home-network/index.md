@@ -19,7 +19,7 @@ I run a UniFi Cloud Gateway Max with one U6 Pro access point. I split the networ
 - **Security:** the camera, on its own so it stays isolated
 - **IoT:** my TV and the smart bulbs in my house
 - **Guest:** for visitors only
-- **Games:** the game consoles
+- **Game:** the game consoles
 - **Printers:** the printer, on its own network
 
 ![UniFi WiFi settings showing the Security, Guest, IoT and Main wireless networks, with the WiFi names blurred](/projects/unifi-home-network/unifi-wifi-networks.webp)
@@ -36,7 +36,7 @@ I created a bandwidth profile for the Guest and IoT networks. Both are capped at
 
 ## Firewall design
 
-My Main network can reach into the IoT, Games, Printers and Security networks, but those networks can only answer. They can't start a conversation with my main devices. It's a one-way, stateful rule.
+My Main network can reach into the IoT, Game, Printers and Security networks, but those networks can only answer. They can't start a conversation with my main devices. It's a one-way, stateful rule.
 
 ## Access scheduling
 
