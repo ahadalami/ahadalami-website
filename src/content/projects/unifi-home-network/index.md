@@ -40,6 +40,10 @@ I also set up schedule-based firewall policies for the household devices. Each d
 
 I turned on region blocking in UniFi too. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
 
+## Intrusion prevention
+
+In UniFi's Threat Management settings, I turned on Intrusion Prevention and applied it to my Default, Main, Security, IoT and Guest networks.
+
 ## What broke and how I fixed it
 
 1. **The printer went quiet.** Once I moved the printer onto its own network, my devices couldn't reach it because the firewall was blocking it. I fixed it by allowing the printer's port from my main network.
