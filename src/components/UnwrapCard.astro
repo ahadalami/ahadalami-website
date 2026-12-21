@@ -46,6 +46,9 @@ const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year:
       linear-gradient(to right, rgb(0 0 0 / 0.07) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(0 0 0 / 0.07) 1px, transparent 1px);
   }
+  /* Starting fold drawn in CSS, so the corner is peeled even before the script runs */
+  .peel-cover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 140px), calc(100% - 140px) 100%, 0 100%); }
+  .peel-flap { clip-path: polygon(calc(100% - 140px) 100%, 100% calc(100% - 140px), calc(100% - 140px) calc(100% - 140px)); }
   .peel-flap { background: linear-gradient(135deg, #fafafa 0%, #d4d4d4 55%, #a3a3a3 100%); }
   .peel-flap-wrap { filter: drop-shadow(-6px -6px 10px rgb(0 0 0 / 0.25)); }
   :global(html.dark) .peel-flap { background: linear-gradient(135deg, #52525b 0%, #3f3f46 55%, #27272a 100%); }
@@ -151,7 +154,15 @@ const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year:
 
       new ResizeObserver(measure).observe(card);
       measure();
+      if (!reduce.matches) {
+        setTimeout(() => {
+          if (down || card.classList.contains("open")) return;
+          animateTo(rest * 1.45, () => setTimeout(() => { if (!down && !card.classList.contains("open")) animateTo(rest); }, 250));
+        }, 900);
+      }
     });
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupPeel);
+  else setupPeel();
   document.addEventListener("astro:page-load", setupPeel);
 </script>

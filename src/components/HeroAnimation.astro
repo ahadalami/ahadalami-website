@@ -102,5 +102,7 @@
     document.addEventListener("astro:before-swap", stop, { once: true });
     play();
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startHero);
+  else startHero();
   document.addEventListener("astro:page-load", startHero);
 </script>
