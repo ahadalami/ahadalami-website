@@ -24,7 +24,7 @@ const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year:
   </div>
 
   <!-- The wrapper sheet, half peeled from the bottom-right corner -->
-  <button type="button" class="peel-cover absolute inset-0 rounded-xl text-left p-6 flex flex-col bg-black text-white dark:bg-white dark:text-black cursor-grab active:cursor-grabbing select-none" aria-label={`Unwrap ${entry.data.title}`}>
+  <button type="button" class="peel-cover absolute inset-0 rounded-xl text-left p-6 flex flex-col bg-neutral-200 text-neutral-900 dark:bg-[#1c1c1e] dark:text-white border border-black/10 dark:border-white/10 cursor-grab active:cursor-grabbing select-none" aria-label={`Unwrap ${entry.data.title}`}>
     <span class="peel-grid absolute inset-0 rounded-xl" aria-hidden="true"></span>
     <span class="relative font-mono text-xs opacity-60">{String(index + 1).padStart(2, "0")} · home lab</span>
     <span class="relative mt-3 text-2xl sm:text-3xl font-semibold tracking-tighter leading-tight max-w-[85%]">{entry.data.title}</span>
@@ -37,14 +37,14 @@ const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year:
 <style>
   .peel-grid {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgb(0 0 0 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.06) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   :global(html.dark) .peel-grid {
     background-image:
-      linear-gradient(to right, rgb(0 0 0 / 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(0 0 0 / 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
   }
   /* Starting fold drawn in CSS, so the corner is peeled even before the script runs */
   .peel-cover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 140px), calc(100% - 140px) 100%, 0 100%); }
