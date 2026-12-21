@@ -20,9 +20,13 @@ I run a UniFi Cloud Gateway Max with one U6 Pro access point. I split the networ
 - **Games:** the game consoles
 - **Printers:** the printer, on its own network
 
+![UniFi WiFi settings showing the Security, Guest, IoT and Main wireless networks, with the WiFi names blurred](/projects/unifi-home-network/unifi-wifi-networks.webp)
+
 ## IP addressing
 
 Each VLAN got its own IP range when I created it. That keeps things tidy and makes the firewall rules much easier to write.
+
+![UniFi networks list showing each VLAN ID and its IP range](/projects/unifi-home-network/unifi-vlans-subnets.webp)
 
 ## Bandwidth limits
 
@@ -40,9 +44,19 @@ I also set up schedule-based firewall policies for the household devices. Each d
 
 I turned on region blocking in UniFi too. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
 
+![UniFi Region Blocking set to block China, Russia and Hong Kong in both directions](/projects/unifi-home-network/unifi-region-blocking.webp)
+
 ## Intrusion prevention
 
 In UniFi's Threat Management settings, I turned on Intrusion Prevention and applied it to my Default, Main, Security, IoT and Guest networks.
+
+![UniFi Intrusion Prevention turned on for the Default, Main, Security, IoT and Guest networks, in Notify and Block mode](/projects/unifi-home-network/unifi-intrusion-prevention.webp)
+
+## VPN
+
+I set up two VPN servers in UniFi, WireGuard and Teleport, and connected my laptop to them. When I'm on public Wi-Fi or away from home, I can connect back to my home network through the VPN.
+
+![UniFi VPN Server list showing a WireGuard server and a Teleport server, with the IPv6 subnet blurred](/projects/unifi-home-network/unifi-vpn-server.webp)
 
 ## What broke and how I fixed it
 
