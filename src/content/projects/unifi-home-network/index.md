@@ -32,11 +32,13 @@ Each VLAN got its own IP range when I created it. That keeps things tidy and mak
 
 ## Bandwidth limits
 
-I created a bandwidth profile for the Guest and IoT networks. Both are capped at 100 Mbps download.
+I created bandwidth profiles for the Guest and IoT networks. Guest is capped at 100 Mbps download and 50 Mbps upload, and IoT is capped at 100 Mbps download.
 
 My guest WiFi also has a speed limit that uses a Guest profile, so visitors can't use up the home connection.
 
 ![UniFi guest WiFi settings with WiFi Speed Limit turned on and the Guest profile selected, with the WiFi name blurred](/projects/unifi-home-network/unifi-guest-speed-limit.webp)
+
+![UniFi WiFi speed limit profiles: Guest at 100 Mbps download and 50 Mbps upload, IoT at 100 Mbps download and 100 Mbps upload](/projects/unifi-home-network/unifi-wifi-speed-limits.webp)
 
 ## Firewall design
 
