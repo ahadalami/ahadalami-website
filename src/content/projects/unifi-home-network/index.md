@@ -56,7 +56,7 @@ On weekends, the kids are allowed two hours of games, from 10 AM to noon. The re
 
 ## Region blocking
 
-I turned on region blocking in UniFi too. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
+With security in mind, and the recent cyberattacks in the news, I turned on region blocking in UniFi too. I block China, Russia and Hong Kong in both directions, so devices on my network can't reach those regions and traffic from them can't get in.
 
 ![UniFi Region Blocking set to block China, Russia and Hong Kong in both directions](/projects/unifi-home-network/unifi-region-blocking.webp)
 
