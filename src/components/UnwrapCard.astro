@@ -49,10 +49,10 @@ const date = entry.data.date.toLocaleDateString("en-US", { month: "short", year:
   /* Starting fold drawn in CSS, so the corner is peeled even before the script runs */
   .peel-cover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 140px), calc(100% - 140px) 100%, 0 100%); }
   .peel-flap { clip-path: polygon(calc(100% - 140px) 100%, 100% calc(100% - 140px), calc(100% - 140px) calc(100% - 140px)); }
-  .peel-flap { background: linear-gradient(135deg, #fafafa 0%, #d4d4d4 55%, #a3a3a3 100%); }
-  .peel-flap-wrap { filter: drop-shadow(-6px -6px 10px rgb(0 0 0 / 0.25)); }
-  :global(html.dark) .peel-flap { background: linear-gradient(135deg, #52525b 0%, #3f3f46 55%, #27272a 100%); }
-  :global(html.dark) .peel-flap-wrap { filter: drop-shadow(-6px -6px 14px rgb(0 0 0 / 0.7)); }
+  .peel-flap { background: linear-gradient(135deg, #93c5fd 0%, #3b82f6 45%, #1d4ed8 100%); }
+  .peel-flap-wrap { filter: drop-shadow(-6px -6px 12px rgb(37 99 235 / 0.45)); }
+  :global(html.dark) .peel-flap { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #1e3a8a 100%); }
+  :global(html.dark) .peel-flap-wrap { filter: drop-shadow(-6px -6px 16px rgb(59 130 246 / 0.6)); }
   .peel-cover:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
   .peel.open .peel-cover, .peel.open .peel-flap-wrap, .peel.open .peel-handle { display: none; }
 </style>
