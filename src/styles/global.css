@@ -19,14 +19,14 @@ body {
 body {
   @apply font-sans antialiased;
   @apply flex flex-col;
-  @apply bg-stone-100 dark:bg-stone-900;
-  @apply text-black/50 dark:text-white/75;
+  @apply bg-white dark:bg-black;
+  @apply text-neutral-600 dark:text-neutral-400;
 }
 
 header {
-  @apply fixed top-0 left-0 right-0 z-50 py-5;
-  @apply bg-stone-100/75 dark:bg-stone-900/25;
-  @apply backdrop-blur-sm saturate-200;
+  @apply fixed top-0 left-0 right-0 z-50 py-3;
+  @apply bg-white/80 dark:bg-black/70;
+  @apply backdrop-blur-md saturate-150 border-b border-black/10 dark:border-white/10;
 }
 
 main {
@@ -34,12 +34,13 @@ main {
 }
 
 footer {
-  @apply py-5 text-sm;
+  @apply py-8 text-sm border-t border-black/10 dark:border-white/10;
 }
 
 article {
-  @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-  @apply prose-headings:font-semibold prose-p:font-serif;
+  @apply max-w-full prose prose-neutral dark:prose-invert prose-img:mx-auto prose-img:my-auto;
+  @apply prose-headings:font-semibold prose-headings:tracking-tight prose-p:font-sans;
+  @apply prose-img:rounded-lg prose-img:border prose-img:border-black/10 dark:prose-img:border-white/15;
   @apply prose-headings:text-black prose-headings:dark:text-white;
 }
 
@@ -75,4 +76,38 @@ html.scrolled #back-to-top {
 article code::before,
 article code::after {
   content: none !important;
+}
+
+/* Clean black-and-white look */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+}
+html.dark .grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+}
+.page-title {
+  @apply text-4xl sm:text-5xl font-semibold tracking-tighter text-black dark:text-white;
+}
+.page-lead {
+  @apply mt-3 text-lg text-neutral-600 dark:text-neutral-400;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-sm font-medium;
+  @apply bg-black text-white dark:bg-white dark:text-black;
+  @apply hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-sm font-medium;
+  @apply border border-black/15 dark:border-white/20 text-black dark:text-white bg-white dark:bg-black;
+  @apply hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors;
+}
+.label {
+  @apply font-mono text-xs text-neutral-500 dark:text-neutral-500;
 }

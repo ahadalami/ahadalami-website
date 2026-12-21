@@ -1,33 +1,37 @@
 ---
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+
+const path = Astro.url.pathname;
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+];
 ---
 
 <header>
-  <Container>
-    <div class="flex flex-wrap gap-y-2 justify-between">
-      <Link href="/" underline={false}>
-        <div class="font-semibold">
-          {SITE.NAME}
-        </div>
-      </Link>
-      <nav class="flex gap-1">
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/about">
-          about
-        </Link>
+  <Container wide>
+    <div class="flex flex-wrap gap-y-2 items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-black dark:text-white">
+        <span aria-hidden="true" class="size-7 rounded-full bg-black dark:bg-white text-white dark:text-black grid place-items-center text-[11px] font-bold">AA</span>
+        <span>{SITE.NAME}</span>
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[
+              "px-3 py-2 rounded-full transition-colors hover:text-black dark:hover:text-white",
+              path.startsWith(l.href) ? "text-black dark:text-white" : "text-neutral-600 dark:text-neutral-400",
+            ]}
+          >
+            {l.label}
+          </a>
+        ))}
+        <a href={`mailto:${SITE.EMAIL}`} class="ml-1 hidden sm:inline-flex items-center h-9 px-4 rounded-full bg-black text-white dark:bg-white dark:text-black font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors">
+          Contact
+        </a>
       </nav>
     </div>
   </Container>

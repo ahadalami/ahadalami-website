@@ -1,0 +1,106 @@
+---
+// Grid with light "packets" running along the lines, plus a slow glow.
+---
+
+<div class="hero-anim pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class="hero-glow"></div>
+  <div class="absolute inset-0 grid-bg"></div>
+  <canvas class="absolute inset-0 size-full" data-hero-canvas></canvas>
+</div>
+
+<style>
+  .hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: min(900px, 140vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #3b82f6, #22d3ee, #a3e635, #f59e0b, #ec4899, #8b5cf6, #3b82f6);
+    filter: blur(90px);
+    opacity: 0.22;
+    animation: hero-spin 24s linear infinite;
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  }
+  :global(html.dark) .hero-glow { opacity: 0.32; }
+  @keyframes hero-spin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow { animation: none; }
+  }
+</style>
+
+<script>
+  type Packet = { x: number; y: number; dx: number; dy: number; life: number; max: number };
+
+  function startHero() {
+    const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]");
+    if (!canvas || canvas.dataset.ready) return;
+    canvas.dataset.ready = "1";
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const CELL = 56;
+    let w = 0, h = 0, dpr = 1, running = false, raf = 0, visible = true;
+    const packets: Packet[] = [];
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const spawn = () => {
+      const horizontal = Math.random() < 0.5;
+      const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL);
+      const speed = 1.2 + Math.random() * 1.6;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      if (horizontal) {
+        const y = Math.floor(Math.random() * rows) * CELL;
+        packets.push({ x: dir > 0 ? -80 : w + 80, y, dx: speed * dir, dy: 0, life: 0, max: (w + 160) / speed });
+      } else {
+        const x = Math.floor(Math.random() * cols) * CELL;
+        packets.push({ x, y: dir > 0 ? -80 : h + 80, dx: 0, dy: speed * dir, life: 0, max: (h + 160) / speed });
+      }
+    };
+
+    const color = () => document.documentElement.classList.contains("dark") ? "255,255,255" : "0,0,0";
+
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      const c = color();
+      if (packets.length < Math.max(6, Math.round(w / 90)) && Math.random() < 0.08) spawn();
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.x += p.dx; p.y += p.dy; p.life++;
+        const len = 90;
+        const tx = p.x - Math.sign(p.dx) * len, ty = p.y - Math.sign(p.dy) * len;
+        const g = ctx.createLinearGradient(tx, ty, p.x, p.y);
+        g.addColorStop(0, `rgba(${c},0)`);
+        g.addColorStop(1, `rgba(${c},0.55)`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.fillStyle = `rgba(${c},0.8)`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        if (p.life > p.max) packets.splice(i, 1);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+
+    const play = () => {
+      if (running || reduce.matches || !visible || !canvas.isConnected) return;
+      running = true; raf = requestAnimationFrame(frame);
+    };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : stop(); }).observe(canvas);
+    reduce.addEventListener("change", () => { if (reduce.matches) { stop(); ctx.clearRect(0, 0, w, h); } else play(); });
+    document.addEventListener("astro:before-swap", stop, { once: true });
+    play();
+  }
+  document.addEventListener("astro:page-load", startHero);
+</script>
