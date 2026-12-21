@@ -11,7 +11,7 @@ My personal portfolio site: IT support work, certifications and home lab network
 - **Half-peeled project cards** with a blue folded corner that visitors grab and pull (or tap) to unwrap
 - **Light, Dark and System themes**, remembered per visitor
 - **Project pages**
-  - My UniFi Home Network: seven VLANs (Default, Main, Security, IoT, Guest, Games, Printers), one-way firewall rules and scheduled access
+  - My UniFi Home Network: seven VLANs (Default, Main, Security, IoT, Guest, Game, Printers), bandwidth limits, one-way firewall rules, weekend game schedules, region blocking, intrusion prevention, a WireGuard and Teleport VPN, what broke and how I fixed it, what I learned, and why I chose UniFi. It includes ten UniFi screenshots, with WiFi names, device names and addresses blurred
   - Multi-Monitor Wallpapers on Windows: a PowerShell script that gives each screen its own wallpaper
 - **About page** with an at-a-glance box, certification cards with verify links and what's next in my home lab
 - **Work page** as a timeline of my IT roles
