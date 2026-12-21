@@ -80,4 +80,4 @@ I set up two VPN servers in UniFi, WireGuard and Teleport. All our family device
 
 ## What I learned
 
-Isolating devices is the easy part. Keeping them working takes careful rules and a lot of testing. Now I double-check every rule from both sides.
+Isolating devices is the easy part. Keeping them working takes careful rules and a lot of testing. Now I double-check every rule from both sides, and I make sure a rule covers every connection a device has, wired and Wi-Fi, since each one shows up as its own device.
