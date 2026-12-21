@@ -74,7 +74,7 @@ I set up two VPN servers in UniFi, WireGuard and Teleport. All our family device
 
 ## What broke and how I fixed it
 
-1. **The printer went quiet.** Once I moved the printer onto its own network, my devices couldn't reach it because the firewall was blocking it. I fixed it by allowing the printer's port from my main network.
+1. **The printer went quiet.** Once I moved the printer onto its own network, my devices couldn't reach it because the firewall was blocking it. The printers were sitting under the Default network. I moved them to the Main network and allowed the printer ports, and that made printing work again.
 2. **I got the downtime backwards.** I typed the downtime start time into the end-time field by mistake, so the schedule ran at the wrong hours. I caught it and swapped the times.
 3. **The TV slipped past my firewall rules.** The TV was connected by cable and Wi-Fi at the same time, so UniFi saw it as two separate devices, each with its own MAC address. I had only picked the wired one in my rules, so its Wi-Fi traffic wasn't covered. After a lot of troubleshooting, I figured it out and fixed it by adding both the wired and Wi-Fi connections to the rule.
 
