@@ -1,0 +1,37 @@
+---
+// An email link that never puts the address in the page's HTML.
+// Cloudflare's email protection rewrites plain mailto links into a
+// "protected" page, so the address is put together in the browser instead.
+import { SITE } from "@consts";
+
+type Props = { class?: string; label?: string; ariaLabel?: string; showAddress?: boolean };
+const { class: className, label, ariaLabel, showAddress = false } = Astro.props;
+const [user, domain] = SITE.EMAIL.split("@");
+const fallback = `${user} [at] ${domain}`;
+---
+
+<a
+  href="/about"
+  class={className}
+  data-email-user={user}
+  data-email-domain={domain}
+  data-email-show={showAddress ? "1" : undefined}
+  aria-label={ariaLabel}
+>
+  {showAddress ? <span data-email-text>{fallback}</span> : <slot>{label}</slot>}
+</a>
+
+<script>
+  function wireEmailLinks() {
+    document.querySelectorAll<HTMLAnchorElement>("a[data-email-user]").forEach((a) => {
+      const address = `${a.dataset.emailUser}@${a.dataset.emailDomain}`;
+      a.href = `mailto:${address}`;
+      a.setAttribute("data-astro-reload", "");
+      const text = a.querySelector<HTMLElement>("[data-email-text]");
+      if (text) text.textContent = address;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEmailLinks);
+  else wireEmailLinks();
+  document.addEventListener("astro:page-load", wireEmailLinks);
+</script>

@@ -2,7 +2,7 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageHero from "@components/PageHero.astro";
-import { SITE } from "@consts";
+import EmailLink from "@components/EmailLink.astro";
 
 const certs = [
   { name: "CompTIA A+ ce", by: "CompTIA", when: "Issued March 2024, expires March 2027", href: "https://www.credly.com/badges/c2a7f736-e4d6-4d3b-8d55-feae9152b9b5" },
@@ -54,7 +54,7 @@ const next = ["Pi-hole for network-wide ad blocking", "Home Assistant for smart 
           ))}
         </dl>
         <div class="p-5 border-t border-black/10 dark:border-white/15">
-          <a href={`mailto:${SITE.EMAIL}`} class="btn-primary w-full">{SITE.EMAIL}</a>
+          <EmailLink class="btn-primary w-full" showAddress ariaLabel="Email Ahad" />
         </div>
       </aside>
     </div>

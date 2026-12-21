@@ -5,6 +5,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import UnwrapCard from "@components/UnwrapCard.astro";
 import HeroAnimation from "@components/HeroAnimation.astro";
+import EmailLink from "@components/EmailLink.astro";
 import Link from "@components/Link.astro";
 import { dateRange } from "@lib/utils";
 import { SITE, HOME, SOCIALS } from "@consts";
@@ -42,10 +43,10 @@ const certs = [
     <HeroAnimation />
     <Container wide>
       <div class="relative text-center flex flex-col items-center">
-        <a href="mailto:contact@ahadalami.com" class="animate inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 bg-white/70 dark:bg-black/60 backdrop-blur px-3 py-1 text-xs text-neutral-700 dark:text-neutral-300">
+        <EmailLink class="animate inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 bg-white/70 dark:bg-black/60 backdrop-blur px-3 py-1 text-xs text-neutral-700 dark:text-neutral-300">
           <span class="size-1.5 rounded-full bg-emerald-500"></span>
           Open to IT and networking roles in Fort Worth / Dallas
-        </a>
+        </EmailLink>
         <h1 class="animate mt-6 max-w-3xl text-5xl sm:text-7xl font-semibold tracking-tighter leading-[1.02] text-black dark:text-white">
           Hi, I'm Ahad. I keep people and networks running.
         </h1>
@@ -160,7 +161,7 @@ const certs = [
             </p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <a href={`mailto:${SITE.EMAIL}`} class="btn-primary" aria-label={`Email ${SITE.NAME}`}>{SITE.EMAIL}</a>
+            <EmailLink class="btn-primary" showAddress ariaLabel={`Email ${SITE.NAME}`} />
             {SOCIALS.map(SOCIAL => (
               <a href={SOCIAL.HREF} target="_blank" rel="noopener noreferrer" class="btn-secondary capitalize" aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
                 {SOCIAL.NAME === "linkedin" ? "LinkedIn" : "GitHub"}
