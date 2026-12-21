@@ -14,11 +14,11 @@ I run a UniFi Cloud Gateway Max with one U6 Pro access point. I split the networ
 
 - **Default:** the built-in network UniFi creates out of the box
 - **Main:** my laptop and phones
+- **Security:** the camera, on its own so it stays isolated
 - **IoT:** my TV and the smart bulbs in my house
+- **Guest:** for visitors only
 - **Games:** the game consoles
 - **Printers:** the printer, on its own network
-- **Security:** the camera, on its own so it stays isolated
-- **Guest:** for visitors only
 
 ## IP addressing
 
