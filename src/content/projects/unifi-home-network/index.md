@@ -12,6 +12,8 @@ I run a UniFi Cloud Gateway Max with one U6 Pro access point. I split the networ
 
 ## Network layout
 
+![UniFi topology map showing the internet connection, the Alami Home gateway, the U6 Pro access point and the wireless devices under it, with device names blurred](/projects/unifi-home-network/unifi-topology-map.webp)
+
 - **Default:** the built-in network UniFi creates out of the box
 - **Main:** my laptop and phones
 - **Security:** the camera, on its own so it stays isolated
