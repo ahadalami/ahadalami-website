@@ -38,6 +38,8 @@ I created a bandwidth profile for the Guest and IoT networks. Both are capped at
 
 My Main network can reach into the IoT, Game, Printers and Security networks, but those networks can only answer. They can't start a conversation with my main devices. It's a one-way, stateful rule.
 
+![UniFi firewall policy table showing allow and block rules for internal networks, online games, streaming and social media, with device names and addresses blurred](/projects/unifi-home-network/unifi-firewall-rules.webp)
+
 ## Access scheduling
 
 I also set up schedule-based firewall policies for the household devices. Each device has its own time window for sites like YouTube, Netflix and payment websites, and downtime is enforced by the firewall. I added a separate allow rule for weekends. My own laptop doesn't have a schedule.
