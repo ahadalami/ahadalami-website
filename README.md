@@ -1,64 +1,34 @@
-![Astro Nano](_astro_nano.png)
+# ahadalami.com
 
-Astro Nano is a static, minimalist, lightweight, lightning fast portfolio and blog theme.
+My personal portfolio site: IT support work, certifications and home lab networking projects.
 
-Built with Astro, Tailwind and Typescript, an no frameworks.
+**Live site:** [ahadalami.com](https://ahadalami.com)
 
-It was designed as an even more minimal theme than my popular theme [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
+## What's on the site
 
-## 🚀 Deploy your own
+- **Black and white design** with a large animated hero: thin grid lines, points of light moving along them and a soft colored glow
+- **Certifications strip** for CompTIA A+, Microsoft SC-900 and Microsoft AZ-900, with CompTIA Network+ marked as in progress
+- **Half-peeled project cards** with a blue folded corner that visitors grab and pull (or tap) to unwrap
+- **Light, Dark and System themes**, remembered per visitor
+- **Project pages**
+  - My UniFi Home Network: seven VLANs (Default, Main, Security, IoT, Guest, Games, Printers), one-way firewall rules and scheduled access
+  - Multi-Monitor Wallpapers on Windows: a PowerShell script that gives each screen its own wallpaper
+- **About page** with an at-a-glance box, certification cards with verify links and what's next in my home lab
+- **Work page** as a timeline of my IT roles
 
-[![Deploy with Vercel](_deploy_vercel.svg)](https://vercel.com/new/clone?repository-url=https://github.com/markhorn-dev/astro-nano)  [![Deploy with Netlify](_deploy_netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/markhorn-dev/astro-nano)
+## Tech
 
-## 📋 Features
+- Built with [Astro](https://astro.build) and Tailwind CSS
+- Hosted on Cloudflare Pages, deployed automatically from the `main` branch to ahadalami.com and www.ahadalami.com
 
-- ✅ 100/100 Lighthouse performance
-- ✅ Responsive
-- ✅ Accessible
-- ✅ SEO-friendly
-- ✅ Typesafe
-- ✅ Minimal style
-- ✅ Light/Dark Theme
-- ✅ Animated UI
-- ✅ Tailwind styling
-- ✅ Auto generated sitemap
-- ✅ Auto generated RSS Feed
-- ✅ Markdown support
-- ✅ MDX Support (components in your markdown)
+## Run it locally
 
-## 💯 Lighthouse score
-![Astro Nano Lighthouse Score](_lighthouse.png)
+```bash
+npm install
+npm run dev     # local dev server
+npm run build   # type-check and build to dist/
+```
 
-## 🕊️ Lightweight
-No frameworks or added bulk
+## License
 
-## ⚡︎ Fast
-Rendered in ~40ms on localhost
-
-## 📄 Configuration
-
-The blog posts on the demo serve as the documentation and configuration.
-
-## 💻 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-Replace npm with your package manager of choice. `npm`, `pnpm`, `yarn`, `bun`, etc
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run dev:network`     | Starts local dev server on local network         |
-| `npm run sync`            | Generates TypeScript types for all Astro modules.|
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run preview:network` | Preview build on local network                   |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `npm run lint`            | Run ESLint                                       |
-| `npm run lint:fix`        | Auto-fix ESLint issues                           |
-
-## 🏛️ License
-
-MIT
+MIT. See [LICENSE](LICENSE).
