@@ -18,6 +18,7 @@ My personal portfolio site: IT support work, certifications and home lab network
 
 ## Tech
 
+- This site started from the [Astro Nano](https://github.com/markhorn-dev/astro-nano) theme by Mark Horn, which I redesigned with my own layout, animations, project pages and black and white look.
 - Built with [Astro](https://astro.build) and Tailwind CSS
 - Hosted on Cloudflare Pages, deployed automatically from the `main` branch to ahadalami.com and www.ahadalami.com
 
